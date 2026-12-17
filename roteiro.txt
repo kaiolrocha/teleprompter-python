@@ -1,0 +1,17 @@
+# Apresentação
+
+Olá! Este é um roteiro de exemplo.
+
+Use o teleprompter para acompanhar seu texto durante uma apresentação, aula ou gravação. Clique em Rolar para começar e ajuste a velocidade conforme sua leitura.
+
+# Desenvolvimento
+
+Você pode dividir seu roteiro em várias partes. O seletor e as setas permitem navegar entre elas.
+
+Para personalizar o conteúdo, clique em Editar roteiro, escreva seu texto e salve as alterações.
+
+# Encerramento
+
+A apresentação está chegando ao fim.
+
+Obrigado por acompanhar!

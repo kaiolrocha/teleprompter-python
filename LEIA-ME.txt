@@ -1,0 +1,100 @@
+TELEPROMPTER AGENDA+ — v14.0
+
+INSTALAÇÃO
+Encerre todas as versões anteriores pelo ícone perto do relógio ou pelo X.
+Extraia o ZIP inteiro em uma pasta nova e execute Abrir_Teleprompter.bat.
+Requer Python 3 com Tkinter; não precisa de pip.
+O roteiro.txt contém um exemplo público e pode ser substituído pelo seu próprio roteiro. O TXT é a fonte principal.
+O JSON não é mais distribuído. A importação de JSON antigo continua disponível se o TXT faltar.
+Se você já editou o roteiro em outra versão, copie seu roteiro.txt para a pasta nova antes de abrir.
+Se você alterou seu JSON antigo, copie-o para a nova pasta e renomeie ou retire
+roteiro.txt antes de iniciar, para converter o JSON antigo em TXT.
+
+EDIÇÃO DO ROTEIRO
+Clique em Editar roteiro, altere o texto e clique em Salvar e aplicar (ou Ctrl+S).
+A edição ocorre no corpo da janela principal, sem abrir outro editor. A edição pausa a rolagem. Após salvar, a leitura volta ao início da parte atual
+(ou à última parte disponível se a quantidade de partes diminuir).
+Cada linha iniciada com # e espaço indica o título de uma nova parte.
+Um texto sem títulos funciona como uma única parte.
+Também é possível abrir roteiro.txt no Bloco de Notas, salvar em UTF-8 e clicar
+em Recarregar. O aplicativo não monitora alterações externas automaticamente.
+Edite com a gravação encerrada ou pausada; avisos de confirmação podem abrir diálogos.
+O aplicativo não altera o roteiro ao cancelar.
+
+ATALHOS (PAINEL LATERAL DIREITO DA JANELA NORMAL)
+Ctrl + Alt + R — restaura a janela normal, pausa e volta a 100% de opacidade.
+Ctrl + Alt + Z — alterna entre modo somente texto e interface normal.
+Ctrl + Alt + X — inicia ou pausa a rolagem automática.
+Ctrl + Alt + A — diminui a velocidade em 5 px/s.
+Ctrl + Alt + S — aumenta a velocidade em 5 px/s.
+Ctrl + Alt + C — alterna texto preto/branco.
+Ctrl + Alt + V — ativa/desativa o acompanhamento do mouse.
+F11 — alterna a tela cheia no modo normal (local).
+Esc — sai da tela cheia ou restaura o modo normal (local).
+Ctrl+S — salva o roteiro durante a edição (local).
+Os sete atalhos Ctrl+Alt são registrados automaticamente no Windows, sem Fn ou Shift.
+Se um falhar, os demais podem continuar registrados; o painel lateral indica qual falhou.
+Erro Win32 1409 significa que a combinação já está registrada por outro app.
+Desmarque Atalhos globais para liberar as combinações. Nesse caso, os atalhos
+funcionam somente quando o teleprompter recebe foco.
+Os atalhos numéricos antigos não são utilizados.
+
+ROLAGEM CONTÍNUA
+O roteiro inteiro é uma sequência contínua de partes.
+Rolar inicia no ponto atual e segue automaticamente por todas as partes.
+Pausar congela a posição; retomar continua do mesmo ponto.
+Ao chegar ao fim, a rolagem para. Rolar novamente reinicia do começo.
+O seletor e as setas pulam para o início da parte escolhida e pausam a rolagem.
+A parte atual é atualizada conforme a rolagem avança.
+Início retorna à parte 01. Ajuste a velocidade entre 5 e 100 px/s com o controle deslizante, os botões −/+ ou os atalhos.
+
+SEGUIR MOUSE
+Na janela normal, configure a largura × altura no grupo Começar, em Tamanho (px).
+Largura: 200–1600; altura: 90–900. Padrão: 560 x 240.
+Clique em Aplicar para guardar a preferência. A ativação também aplica os valores.
+O aplicativo cria configuracoes.json apenas para essas preferências; o roteiro continua no TXT.
+Ctrl+Alt+V ou o botão Seguir mouse ativa o modo somente texto e usa o tamanho escolhido.
+A posição preferencial fica centralizada abaixo da seta, com distância de 18 px.
+Nas bordas laterais, a janela desliza para dentro da área útil do monitor.
+Perto da borda inferior, começa a mover-se lateralmente de forma gradual, preservando
+um lado enquanto houver espaço. Se não houver espaço lateral, move-se para cima.
+A interpolação temporal suaviza os movimentos. Em outro monitor, a posição é ajustada
+imediatamente para a área útil correspondente. A dimensão é limitada ao monitor.
+O contexto considerado é a geometria da tela e do cursor, não o conteúdo dos programas.
+Janelas muito grandes podem cobrir o cursor quando não houver espaço; durante um
+movimento rápido ou uma troca de lado também pode haver sobreposição temporária.
+Ctrl+Alt+V novamente retorna à posição e tamanho anteriores, permanecendo em modo texto.
+Ctrl+Alt+Z retorna aos controles normais e encerra o acompanhamento. Minimizar ou
+restaurar pelo ícone também o encerra. Para alterar as dimensões, volte aos controles.
+A movimentação utiliza SetWindowPos com SWP_NOACTIVATE. A movimentação nativa e a
+exclusão de captura ainda precisam ser confirmadas no Windows/OBS.
+
+RECUPERAÇÃO
+Clique no ícone Agenda+ perto do relógio para restaurar os controles,
+pausar e voltar a 100% de opacidade. O menu do botão direito oferece opções
+para restaurar, mostrar/esconder, rolar/pausar, modo texto e encerrar.
+A janela normal mantém os controles nativos: minimizar, maximizar/restaurar e fechar.
+Ocultar da barra é opcional; quando marcado, a barra interna apresenta —, □ (tela cheia) e ×.
+No modo só texto ou seguindo o mouse, use Ctrl+Alt+R para voltar à janela normal.
+Um pequeno botão Voltar · Ctrl+Alt+R fica no canto inferior direito. No acompanhamento,
+a janela se move junto ao cursor; prefira o teclado ou o ícone da bandeja para recuperar.
+Esc também restaura se a janela estiver com foco. Duplo clique nas letras alterna o modo texto.
+Se Ctrl+Alt+R estiver ocupado por outro aplicativo, use o botão, Esc com foco ou a bandeja.
+A restauração desativa Ocultar da barra e o acompanhamento do mouse.
+
+APARÊNCIA E OBS
+Opacidade de 10% a 100%, modo somente texto, fonte e velocidade ajustáveis.
+O app solicita WDA_EXCLUDEFROMCAPTURE no Windows 10 2004+ / 11.
+A confirmação da API não garante exclusão em todos os métodos do OBS.
+Faça uma gravação curta e confira o arquivo após trocar a aparência.
+O menu e o ícone da área de notificação podem aparecer na captura.
+Use o roteiro como apoio conforme as regras da apresentação.
+
+VALIDAÇÃO DA V14
+Sintaxe Python, leitura/edição/salvamento do TXT e limites de velocidade e dimensões verificados.
+Testes automatizados verificaram as sete ações dos atalhos, prevenção de disparo duplicado,
+estado da bandeja, restauração de janela e botão Seguir mouse, além da lógica
+de tela cheia/minimização, com objetos de janela simulados.
+O registro global real, a interface gráfica, os botões nativos do Windows e o OBS
+ainda precisam de confirmação em uma execução real no Windows.
+Não altera o OBS nem envia dados pela internet.
